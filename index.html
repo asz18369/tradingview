@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PangDai Chart — 開源看盤軟體</title>
+<meta name="description" content="類似 TradingView 體驗的開源看盤軟體：即時 K 線、技術指標、畫線工具、多圖版面、警報與回測。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="logo">🦝 <strong>PangDai Chart</strong></div>
+  <div class="search-box">
+    <input id="symbolInput" list="symbolList" placeholder="搜尋商品：BTCUSDT、NVDA、2330…" autocomplete="off">
+    <datalist id="symbolList"></datalist>
+    <button id="symbolGo" title="開啟商品">開啟</button>
+  </div>
+  <nav id="intervals" aria-label="週期"></nav>
+  <div class="spacer"></div>
+  <div class="layout-btns" role="group" aria-label="版面">
+    <button data-layout="1" title="單圖">▦1</button>
+    <button data-layout="2" title="雙圖">▦2</button>
+    <button data-layout="4" title="四圖">▦4</button>
+  </div>
+  <button id="colorToggle" title="切換漲跌顏色">紅漲綠跌</button>
+  <button id="alertBtn" title="新增價格警報">🔔 警報</button>
+  <button id="replayBtn" title="K 線重播">▶ 重播</button>
+  <button id="backtestBtn" title="策略回測">📊 回測</button>
+</header>
+
+<div id="main">
+  <aside id="toolbar" aria-label="畫線工具"></aside>
+  <section id="chartGrid"></section>
+  <aside id="sidebar">
+    <div class="side-tabs">
+      <button data-tab="watch" class="active">自選清單</button>
+      <button data-tab="book">訂單簿</button>
+      <button data-tab="alerts">警報</button>
+    </div>
+    <div id="tab-watch" class="tab-page active">
+      <div class="watch-add">
+        <input id="watchInput" placeholder="加入商品代號">
+        <button id="watchAdd">＋</button>
+      </div>
+      <table id="watchTable"><thead><tr><th>商品</th><th>最新價</th><th>漲跌%</th><th></th></tr></thead>
+      <tbody></tbody></table>
+      <p class="hint">點商品切換目前圖表。加密貨幣為 Binance 即時行情；台股／美股為 Stooq 延遲日線。</p>
+    </div>
+    <div id="tab-book" class="tab-page">
+      <div id="bookInfo" class="hint">選擇加密貨幣商品後顯示訂單簿與逐筆成交。</div>
+      <h4>賣盤</h4><div id="asks" class="book"></div>
+      <h4>買盤</h4><div id="bids" class="book"></div>
+      <h4>逐筆成交</h4><div id="trades" class="book"></div>
+    </div>
+    <div id="tab-alerts" class="tab-page">
+      <div id="alertList"></div>
+      <p class="hint">警報只在頁面開啟時觸發，並保存在瀏覽器 localStorage。</p>
+    </div>
+  </aside>
+</div>
+
+<div id="replayBar" hidden>
+  <button id="replayPlay">▶ 播放</button>
+  <button id="replayStep">單步 ⏭</button>
+  <input id="replaySlider" type="range" min="30" value="30">
+  <span id="replayLabel"></span>
+  <button id="replayExit">結束重播</button>
+</div>
+
+<div id="modal" hidden>
+  <div class="modal-card">
+    <button id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
